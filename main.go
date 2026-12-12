@@ -69,6 +69,7 @@ type settingsSnapshot struct {
 	ViewOnly                bool
 	EmulateMiddleButton     bool
 	WheelLines              int
+	MacKeyMapping           int
 	Shared                  bool
 	Reconnect               bool
 	HighPerformance         bool
@@ -124,6 +125,7 @@ func cfgSnapshot(c viewer.Config) settingsSnapshot {
 		ViewOnly:                c.ViewOnly,
 		EmulateMiddleButton:     c.EmulateMiddleButton,
 		WheelLines:              c.WheelLines,
+		MacKeyMapping:           c.MacKeyMapping,
 		Shared:                  c.Shared,
 		Reconnect:               c.Reconnect,
 		HighPerformance:         c.HighPerformance,

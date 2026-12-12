@@ -14,6 +14,7 @@ import (
 	"github.com/si-mods/MyVNC/rfb"
 	"github.com/si-mods/MyVNC/rfb/ard/media"
 	"github.com/si-mods/MyVNC/rfb/decode"
+	"github.com/si-mods/MyVNC/viewer/keymap"
 )
 
 // Encodings are those the user can prefer. "Auto" is TigerVNC's
@@ -102,6 +103,7 @@ type Config struct {
 	Language            string // of the UI, as "zh-Hans"; "" follows the system
 	Theme               string // "", "light" or "dark"; "" follows the system
 	WheelLines          int    // lines one wheel notch scrolls, 0 follows the system
+	MacKeyMapping       int    `json:",omitempty"` // keymap.MacOriginal by default
 	// MCPEnabled lets "MyVNC --mcp" serve agents; off unless set.
 	MCPEnabled bool
 	// HiddenDesktopEnabled starts the Windows hidden-desktop VNC server
@@ -397,6 +399,9 @@ func LoadConfig(path string) (Config, error) {
 	c.MacHostCodec = c.EffectiveMacHostCodec()
 	c.MacHostFPS = c.EffectiveMacHostFPS()
 	c.WheelLines = min(max(c.WheelLines, 0), 15)
+	if c.MacKeyMapping < keymap.MacOriginal || c.MacKeyMapping > keymap.WindowsLayout {
+		c.MacKeyMapping = keymap.MacOriginal
+	}
 	return c, err
 }
 

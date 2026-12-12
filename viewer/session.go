@@ -484,6 +484,13 @@ func (s *Session) Pointer(mask uint16, x, y int) {
 	s.send(input{ptr: true, move: move, mask: mask, x: x, y: y})
 }
 
+// IsAppleARD identifies Mac screen sharing independently of address,
+// authentication, and the video encoding selected for this session.
+func (s *Session) IsAppleARD() bool {
+	c := s.client.Load()
+	return c != nil && c.IsAppleARD()
+}
+
 // AppleWheelAvailable reports whether the session's server takes the
 // Apple wheel event of AppleWheel.
 func (s *Session) AppleWheelAvailable() bool {

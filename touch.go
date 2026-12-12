@@ -42,7 +42,7 @@ func wireTouch(a *app, win *mygo.Window) {
 func (a *app) initTouch() {
 	a.touch.fingers = map[uint32]bool{}
 	a.touch.m = &gesture.Mapper{Pointer: a.touchPointer, Key: func(keysym uint32, down bool) {
-		a.sendKeys([]keymap.Event{{Down: down, Code: 0x1d, KeySym: keysym}})
+		a.sendKeyEvents([]keymap.Event{{Down: down, Code: 0x1d, KeySym: keysym}}, keymap.MacOriginal)
 	}}
 	a.touch.h = gesture.New(a.touch.m.Handle)
 }

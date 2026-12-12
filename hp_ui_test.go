@@ -22,6 +22,11 @@ import (
 // Performance, which waits for an encryption it never gets.
 func ardServer(t *testing.T) string {
 	t.Helper()
+	return ardServerWithInput(t, io.Discard)
+}
+
+func ardServerWithInput(t *testing.T, input io.Writer) string {
+	t.Helper()
 	l, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)
@@ -50,7 +55,7 @@ func ardServer(t *testing.T) string {
 		binary.Write(&b, binary.BigEndian, int32(0))
 		b.Write(bytes.Repeat([]byte{255, 0, 0, 0}, 64*32))
 		conn.Write(b.Bytes())
-		io.Copy(io.Discard, conn)
+		io.Copy(input, conn)
 	}()
 	_, port, _ := net.SplitHostPort(l.Addr().String())
 	return "127.0.0.1::" + port

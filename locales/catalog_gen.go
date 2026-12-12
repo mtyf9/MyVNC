@@ -1873,6 +1873,90 @@ func (msgs Messages) WheelLines() string {
 	return Catalog.Format(msgs.locale, "wheelLines", nil)
 }
 
+// MacKeyMapping says "Key mapping for Mac Screen Sharing (ARD)"
+// in the language the app shows.
+func MacKeyMapping() string {
+	return i18n.Say(func(l string) string { return In(l).MacKeyMapping() })
+}
+
+// MacKeyMapping says "Key mapping for Mac Screen Sharing (ARD)"
+// in the language of msgs.
+func (msgs Messages) MacKeyMapping() string {
+	return Catalog.Format(msgs.locale, "macKeyMapping", nil)
+}
+
+// MacKeysOriginal says "Original"
+// in the language the app shows.
+func MacKeysOriginal() string {
+	return i18n.Say(func(l string) string { return In(l).MacKeysOriginal() })
+}
+
+// MacKeysOriginal says "Original"
+// in the language of msgs.
+func (msgs Messages) MacKeysOriginal() string {
+	return Catalog.Format(msgs.locale, "macKeysOriginal", nil)
+}
+
+// MacKeysLayout says "Mac layout"
+// in the language the app shows.
+func MacKeysLayout() string {
+	return i18n.Say(func(l string) string { return In(l).MacKeysLayout() })
+}
+
+// MacKeysLayout says "Mac layout"
+// in the language of msgs.
+func (msgs Messages) MacKeysLayout() string {
+	return Catalog.Format(msgs.locale, "macKeysLayout", nil)
+}
+
+// MacKeysWindows says "Windows style"
+// in the language the app shows.
+func MacKeysWindows() string {
+	return i18n.Say(func(l string) string { return In(l).MacKeysWindows() })
+}
+
+// MacKeysWindows says "Windows style"
+// in the language of msgs.
+func (msgs Messages) MacKeysWindows() string {
+	return Catalog.Format(msgs.locale, "macKeysWindows", nil)
+}
+
+// MacKeysOriginalHint says "Send keys unchanged. The Mac interprets each modifier."
+// in the language the app shows.
+func MacKeysOriginalHint() string {
+	return i18n.Say(func(l string) string { return In(l).MacKeysOriginalHint() })
+}
+
+// MacKeysOriginalHint says "Send keys unchanged. The Mac interprets each modifier."
+// in the language of msgs.
+func (msgs Messages) MacKeysOriginalHint() string {
+	return Catalog.Format(msgs.locale, "macKeysOriginalHint", nil)
+}
+
+// MacKeysLayoutHint says "Ctrl → Control    Win → Option    Alt → Command"
+// in the language the app shows.
+func MacKeysLayoutHint() string {
+	return i18n.Say(func(l string) string { return In(l).MacKeysLayoutHint() })
+}
+
+// MacKeysLayoutHint says "Ctrl → Control    Win → Option    Alt → Command"
+// in the language of msgs.
+func (msgs Messages) MacKeysLayoutHint() string {
+	return Catalog.Format(msgs.locale, "macKeysLayoutHint", nil)
+}
+
+// MacKeysWindowsHint says "Ctrl → Command    Win → Control    Alt → Option"
+// in the language the app shows.
+func MacKeysWindowsHint() string {
+	return i18n.Say(func(l string) string { return In(l).MacKeysWindowsHint() })
+}
+
+// MacKeysWindowsHint says "Ctrl → Command    Win → Control    Alt → Option"
+// in the language of msgs.
+func (msgs Messages) MacKeysWindowsHint() string {
+	return Catalog.Format(msgs.locale, "macKeysWindowsHint", nil)
+}
+
 // Connection says "Connection"
 // in the language the app shows.
 func Connection() string {

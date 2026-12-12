@@ -14,11 +14,29 @@ import (
 	"time"
 
 	"github.com/egoist/mygo/ui"
+	"github.com/si-mods/MyVNC/companion"
 	"github.com/si-mods/MyVNC/internal/fakerfb"
 	"github.com/si-mods/MyVNC/internal/mf"
+	"github.com/si-mods/MyVNC/rdp"
 	"github.com/si-mods/MyVNC/rfb"
 	"github.com/si-mods/MyVNC/rfb/ard/media"
 )
+
+func TestAppleMappingExcludesCompanion(t *testing.T) {
+	s := &Session{}
+	s.compClient.Store(&companion.Client{})
+	if !s.IsCompanion() || s.IsAppleARD() {
+		t.Fatal("Companion must not use the ARD modifier mapping")
+	}
+}
+
+func TestAppleMappingExcludesRDP(t *testing.T) {
+	s := &Session{}
+	s.rdpClient.Store(&rdp.Client{})
+	if !s.IsRDP() || s.IsAppleARD() {
+		t.Fatal("RDP must not use the Mac modifier mapping")
+	}
+}
 
 // stalledSession is a session over a net.Pipe whose server does the
 // handshake and then never reads again, as a stalled network.

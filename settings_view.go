@@ -14,6 +14,7 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/si-mods/MyVNC/locales"
 	"github.com/si-mods/MyVNC/viewer"
+	"github.com/si-mods/MyVNC/viewer/keymap"
 )
 
 func (a *app) openSettings() {
@@ -547,6 +548,19 @@ func (a *app) settingsPages() []settingsPage {
 		a.settingSwitch(k, locales.EmulateMiddleButton(), locales.AppliesNextConnection(), &a.cfg.EmulateMiddleButton, nil)
 		settingRow(k, locales.WheelLines(), locales.AppliesImmediately(), func() {
 			ui.NumberInput(bind(a, &a.wheelLines), 0, 15, 1).Label(locales.WheelLines())
+		})
+		settingStackState(k, locales.MacKeyMapping(), locales.AppliesImmediately(), nil, func() {
+			ui.Segmented(bind(a, &a.cfg.MacKeyMapping), locales.MacKeysOriginal(), locales.MacKeysLayout(), locales.MacKeysWindows()).Label(locales.MacKeyMapping())
+			ui.Text(a.str(func() string {
+				switch a.cfg.MacKeyMapping {
+				case keymap.MacLayout:
+					return locales.MacKeysLayoutHint()
+				case keymap.WindowsLayout:
+					return locales.MacKeysWindowsHint()
+				default:
+					return locales.MacKeysOriginalHint()
+				}
+			})).Style(s.FontSize(12.5), s.TextColor(k.textMuted))
 		})
 	}}
 	connectionPage := settingsPage{"connection", "plug", locales.Connection(), func(k *colors) {

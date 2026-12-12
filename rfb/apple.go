@@ -16,6 +16,10 @@ var ErrNoAppleClipboard = errors.New("rfb: the server does not take Apple packed
 // ErrNoAppleCurtain is Curtain's refusal on a non-Apple server.
 var ErrNoAppleCurtain = errors.New("rfb: curtain needs an Apple server")
 
+// IsAppleARD reports whether the connection negotiated Apple's RFB dialect.
+// Standard and High Performance sessions both use it.
+func (c *Client) IsAppleARD() bool { return c.appleARD }
+
 // AppleClipboardAvailable reports whether the server takes the Apple
 // packed-scrap clipboard (command 31 of its bitmap).
 func (c *Client) AppleClipboardAvailable() bool {

@@ -38,7 +38,7 @@ func (a *app) ctrlAltDel() {
 		e.Down = false
 		keys = append(keys, e)
 	}
-	a.sendKeys(keys)
+	a.sendKeyEvents(keys, keymap.MacOriginal)
 }
 
 func (a *app) toggleFullScreen() {
@@ -339,13 +339,22 @@ func (a *app) keys(evs []keymap.Event) {
 	}
 }
 
-// sendKeys sends keys to the active tab's session.
+// sendKeys translates physical keyboard events after local shortcuts.
 func (a *app) sendKeys(evs []keymap.Event) {
+	a.sendKeyEvents(evs, a.cfg.MacKeyMapping)
+}
+
+// Explicit remote commands and touch gestures use the original keysyms.
+func (a *app) sendKeyEvents(evs []keymap.Event, mode int) {
 	t := a.active
-	if t == nil || t.sess == nil || a.cfg.ViewOnly {
+	if len(evs) == 0 || t == nil || t.sess == nil || a.cfg.ViewOnly {
 		return
 	}
+	remap := mode != keymap.MacOriginal && t.sess.IsAppleARD()
 	for _, e := range evs {
+		if remap {
+			e.KeySym = keymap.MacModifier(mode, e.KeySym)
+		}
 		t.sess.Key(e.Code, e.KeySym, e.Down)
 	}
 }
