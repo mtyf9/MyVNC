@@ -2451,6 +2451,30 @@ func (msgs Messages) ModeHighPerformance(detail string) string {
 	return Catalog.Format(msgs.locale, "modeHighPerformance", map[string]any{"detail": detail})
 }
 
+// MirrorMainDisplay says "Mirror Mac main display"
+// in the language the app shows.
+func MirrorMainDisplay() string {
+	return i18n.Say(func(l string) string { return In(l).MirrorMainDisplay() })
+}
+
+// MirrorMainDisplay says "Mirror Mac main display"
+// in the language of msgs.
+func (msgs Messages) MirrorMainDisplay() string {
+	return Catalog.Format(msgs.locale, "mirrorMainDisplay", nil)
+}
+
+// MirrorMainDisplayHelp says "ARD High Performance only. Ignores dynamic resolution and virtual displays on reconnect."
+// in the language the app shows.
+func MirrorMainDisplayHelp() string {
+	return i18n.Say(func(l string) string { return In(l).MirrorMainDisplayHelp() })
+}
+
+// MirrorMainDisplayHelp says "ARD High Performance only. Ignores dynamic resolution and virtual displays on reconnect."
+// in the language of msgs.
+func (msgs Messages) MirrorMainDisplayHelp() string {
+	return Catalog.Format(msgs.locale, "mirrorMainDisplayHelp", nil)
+}
+
 // HighPerformance says "High Performance (macOS)"
 // in the language the app shows.
 //

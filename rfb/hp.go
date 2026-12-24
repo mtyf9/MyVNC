@@ -294,6 +294,9 @@ func (c *Client) hpOff() bool {
 // server and Options.HighPerformance set, whether or not it fell back.
 func (c *Client) HighPerformance() bool { return c.hp != nil }
 
+// MirrorsMainDisplay reports whether this connection is pinned to the Mac main display.
+func (c *Client) MirrorsMainDisplay() bool { return c.hp != nil && c.hp.cfg.Mirror }
+
 // RetryHighPerformance asks for the media stream again after a fallback,
 // as once another viewer has left: a SetEncodings with 1010 first, after
 // which the Mac names its ports and one offer goes out. It does nothing

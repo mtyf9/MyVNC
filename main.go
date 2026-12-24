@@ -96,6 +96,7 @@ type settingsSnapshot struct {
 	MacHostAdaptiveFPS      bool
 	Remember                bool
 	TwoDisplays             bool
+	MirrorMainDisplay       bool
 	Stats                   bool
 }
 
@@ -151,6 +152,7 @@ func cfgSnapshot(c viewer.Config) settingsSnapshot {
 		MacHostAdaptiveFPS:      c.EffectiveMacHostAdaptiveFPS(),
 		Remember:                c.Remember,
 		TwoDisplays:             c.TwoDisplays,
+		MirrorMainDisplay:       c.MirrorMainDisplay,
 		Stats:                   c.Stats,
 	}
 }

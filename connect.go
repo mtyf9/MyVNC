@@ -101,7 +101,7 @@ func (a *app) initialDisplaySize(cfg viewer.Config) (size image.Point, density i
 // Screen Sharing's dynamic resolution; a Mac gets a virtual display at the
 // monitor's density.
 func (a *app) followWindow(t *tab, p *ui.Painter, r ui.Rect) {
-	if !a.cfg.DynamicResolution || t.dynRefused || t.lockedBridge || a.cfg.ViewOnly || a.cfg.Orientation != 0 {
+	if !a.cfg.DynamicResolution || (t.sess != nil && t.sess.MirrorsMainDisplay()) || t.dynRefused || t.lockedBridge || a.cfg.ViewOnly || a.cfg.Orientation != 0 {
 		return
 	}
 	if t.sess != nil && t.sess.IsRDP() && t.rdpFixW > 0 && t.rdpFixH > 0 {
@@ -471,7 +471,7 @@ func (a *app) prepareRFB(t *tab, target viewer.Target, server string, again bool
 	}
 	var initSize image.Point
 	var initDensity int
-	if cfg.HighPerformance && cfg.DynamicResolution && !cfg.TwoDisplays {
+	if cfg.HighPerformance && cfg.DynamicResolution && !cfg.MirrorMainDisplay && !cfg.TwoDisplays {
 		initSize, initDensity = a.initialDisplaySize(cfg)
 	}
 	var hasPrev bool
@@ -614,7 +614,9 @@ func (a *app) runRFB(ctx context.Context, t *tab, server string, p rfbConnectPar
 			MaxKbps: cfg.MaxKbps, GOP: cfg.GOP, MaxFPS: cfg.MaxFPS,
 			Offer: media.Params{Codecs: cfg.OfferCodecs()},
 		}
-		if cfg.TwoDisplays {
+		if cfg.MirrorMainDisplay {
+			hp.Mirror = true
+		} else if cfg.TwoDisplays {
 			w, h := 0, 0
 			if p.hasPrevSess {
 				w, h = p.prevW, p.prevH

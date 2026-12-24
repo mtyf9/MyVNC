@@ -346,3 +346,24 @@ func TestInitialDisplaySizeAndDynamicOff(t *testing.T) {
 	}
 	appTest.disconnect()
 }
+
+func TestMirrorMainDisplay(t *testing.T) {
+	server, reqs := ardDisplayConfigServer(t)
+	a := newTestApp(t)
+	a.cfg.HighPerformance, a.cfg.MirrorMainDisplay = true, true
+	a.cfg.DynamicResolution, a.cfg.TwoDisplays = true, true
+	a.add(server)
+	defer a.disconnect()
+	a.until("first mirrored frame", func() bool { return a.tab().sess != nil && a.tab().sess.Screen != nil })
+	s := a.tab().sess
+	if !s.MirrorsMainDisplay() || s.DisplayConfigurationAvailable() {
+		t.Fatal("expected main display only")
+	}
+	a.cfg.MirrorMainDisplay = false
+	s.SetDesktopSize(1200, 800, 1)
+	select {
+	case got := <-reqs:
+		t.Fatalf("unexpected virtual display: %+v", got)
+	case <-time.After(150 * time.Millisecond):
+	}
+}

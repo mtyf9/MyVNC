@@ -543,6 +543,9 @@ var ErrNoAppleWheel = rfb.ErrNoAppleWheel
 // at density (1 or 2) pixels a point, any other server for one screen
 // keeping its id and flags. One that cannot is told OnResizeRefused.
 func (s *Session) SetDesktopSize(w, h, density int) {
+	if s.MirrorsMainDisplay() {
+		return
+	}
 	if s.rdpClient.Load() != nil {
 		scale := s.rdpScale
 		if scale <= 0 {
@@ -664,6 +667,12 @@ func (s *Session) RequestClipboard() {
 func (s *Session) HighPerformance() bool {
 	c := s.client.Load()
 	return c != nil && c.HighPerformance()
+}
+
+// MirrorsMainDisplay uses the negotiated session, independent of pending settings.
+func (s *Session) MirrorsMainDisplay() bool {
+	c := s.client.Load()
+	return c != nil && c.MirrorsMainDisplay()
 }
 
 // RetryHighPerformance asks the Mac for the media stream again after a
