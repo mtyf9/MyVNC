@@ -304,6 +304,8 @@
   "modeStandard": "Standard",
   "modeHighPerformance": "High Performance ({detail})",
   "@modeHighPerformance": { "placeholders": { "detail": { "type": "String", "example": "HEVC 4:4:4 1920×1080" } } },
+  "mirrorMainDisplay": "Mirror Mac main display",
+  "mirrorMainDisplayHelp": "ARD High Performance only. Ignores dynamic resolution and virtual displays on reconnect.",
   "highPerformance": "High Performance (macOS)",
   "@highPerformance": { "description": "Settings: ask a Mac for its HEVC/H.264 media stream; applies on (re)connect." },
   "retryHighPerformance": "Retry High Performance",

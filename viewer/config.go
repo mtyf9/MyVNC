@@ -68,6 +68,7 @@ type Config struct {
 	MaxFPS            int    // High Performance pictures shown per second, 0 unlimited
 	MaxKbps           int    // High Performance bitrate cap, 0 adaptive
 	GOP               int    // asked-for keyframe interval in pictures, 0 off
+	MirrorMainDisplay bool   // ARD High Performance uses the physical main display
 	// TwoDisplays asks High Performance for two side-by-side virtual
 	// displays of the window's size each, instead of one; only an ARD
 	// Mac takes it (SetDisplayConfiguration).

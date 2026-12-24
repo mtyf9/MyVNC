@@ -578,6 +578,11 @@ func (a *app) settingsPages() []settingsPage {
 		a.settingSwitch(k, locales.Shared(), locales.AppliesNextConnection(), &a.cfg.Shared, nil)
 		a.settingSwitch(k, locales.Reconnect(), locales.AppliesImmediately(), &a.cfg.Reconnect, nil)
 		a.settingSwitch(k, locales.HighPerformance(), locales.AppliesNextConnection(), &a.cfg.HighPerformance, nil)
+		a.settingSwitch(k, locales.MirrorMainDisplay(), locales.MirrorMainDisplayHelp(), &a.cfg.MirrorMainDisplay, func() {
+			if a.cfg.MirrorMainDisplay {
+				a.cfg.HighPerformance = true
+			}
+		})
 		a.settingSwitch(k, locales.SecureOnly(), locales.AppliesNextConnection(), &a.cfg.SecureOnly, nil)
 	}}
 	credentialsPage := settingsPage{"credentials", "lock", locales.Credentials(), a.credentialsView}

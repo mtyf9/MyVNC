@@ -198,6 +198,8 @@
   "statsMode": "模式 {mode}",
   "modeStandard": "标准",
   "modeHighPerformance": "高性能（{detail}）",
+  "mirrorMainDisplay": "镜像 Mac 主显示器",
+  "mirrorMainDisplayHelp": "仅用于 ARD 高性能模式。重新连接后使用主屏，忽略动态分辨率和虚拟屏设置。",
   "highPerformance": "高性能模式（macOS）",
   "retryHighPerformance": "重试高性能模式",
   "videoDecoding": "视频解码",
